@@ -9,6 +9,8 @@ use RuntimeException;
 
 class PdfTextExtractorTest extends TestCase
 {
+    use FixesSplitLapLines;
+
     protected PdfTextExtractor $extractor;
 
     protected function setUp(): void
@@ -34,7 +36,7 @@ class PdfTextExtractorTest extends TestCase
           1'28.481
 TEXT;
 
-        $fixed = $this->extractor->fixSplitLapLines($text);
+        $fixed = self::fixSplitLapLines($text);
 
         $this->assertSame(
             "   6      1'28.481           21.165         25.656       17.009         24.651        333.4",
@@ -47,7 +49,7 @@ TEXT;
     {
         $text = "   6      1'28.481           21.165         25.656       17.009         24.651        333.4";
 
-        $this->assertSame($text, $this->extractor->fixSplitLapLines($text));
+        $this->assertSame($text, self::fixSplitLapLines($text));
     }
 
     #[Test]
@@ -60,7 +62,7 @@ TEXT;
           1'28.481
 TEXT;
 
-        $lines = explode("\n", $this->extractor->fixSplitLapLines($text));
+        $lines = explode("\n", self::fixSplitLapLines($text));
 
         $this->assertCount(2, $lines);
         $this->assertStringContainsString("1'27.000", $lines[0]);
@@ -77,7 +79,7 @@ TEXT;
           2'19.817
 TEXT;
 
-        $fixed = $this->extractor->fixSplitLapLines($text);
+        $fixed = self::fixSplitLapLines($text);
 
         $this->assertSame(
             "   1      2'19.817           35.745         28.749       18.668         26.339",
@@ -94,7 +96,7 @@ TEXT;
           1'28.481
 TEXT;
 
-        $lines = explode("\n", $this->extractor->fixSplitLapLines($text));
+        $lines = explode("\n", self::fixSplitLapLines($text));
 
         $this->assertCount(2, $lines);
         $this->assertStringContainsString("1'28.481", $lines[0]);
@@ -115,7 +117,7 @@ TEXT;
             "   6                         21.165         25.656       17.009         24.651        333.4\n"
             . "   7      1'29.000           22.000         26.000       18.000         25.000        330.0\n"
             . "   8      1'30.000           21.300         25.700       17.100         24.700        334.0",
-            $this->extractor->fixSplitLapLines($text)
+            self::fixSplitLapLines($text)
         );
     }
 
@@ -130,7 +132,7 @@ TEXT;
         $this->assertSame(
             "   6      1'28.481           21.165         25.656       17.009         24.651        333.4\n"
             . $right_only,
-            $this->extractor->fixSplitLapLines($text)
+            self::fixSplitLapLines($text)
         );
     }
 
@@ -142,7 +144,7 @@ TEXT;
    7      1'29.000           22.000         26.000       18.000         25.000        330.0
 TEXT;
 
-        $this->assertSame($text, $this->extractor->fixSplitLapLines($text));
+        $this->assertSame($text, self::fixSplitLapLines($text));
     }
 
     #[Test]
@@ -153,7 +155,7 @@ TEXT;
           1'30.515  DUCATI  ITA
 TEXT;
 
-        $this->assertSame($text, $this->extractor->fixSplitLapLines($text));
+        $this->assertSame($text, self::fixSplitLapLines($text));
     }
 
     #[Test]
@@ -180,7 +182,7 @@ TEXT;
 
         $this->assertSame(
             "   6      1'28.481           21.165         25.656       17.009         24.651 *      333.4",
-            $this->extractor->fixSplitLapLines($text)
+            self::fixSplitLapLines($text)
         );
     }
 
@@ -194,7 +196,7 @@ TEXT;
 
         $this->assertSame(
             "   6      1'28.481           21.165         25.656 *     17.009         24.651        333.4",
-            $this->extractor->fixSplitLapLines($text)
+            self::fixSplitLapLines($text)
         );
     }
 
@@ -208,7 +210,7 @@ TEXT;
 
         $this->assertSame(
             "   8      1'33.827 P         23.914         28.226       18.337         23.350        337.5",
-            $this->extractor->fixSplitLapLines($text)
+            self::fixSplitLapLines($text)
         );
     }
 
@@ -221,7 +223,7 @@ TEXT;
 
         $this->assertSame(
             "   1      2'19.817           35.745         28.749       18.668         26.339" . $right,
-            $this->extractor->fixSplitLapLines($text)
+            self::fixSplitLapLines($text)
         );
     }
 
@@ -231,7 +233,7 @@ TEXT;
         $text = "   6                         21.165         25.656       17.009         24.651        333.4\n"
             . str_repeat(' ', 100) . "1'28.481";
 
-        $this->assertSame($text, $this->extractor->fixSplitLapLines($text));
+        $this->assertSame($text, self::fixSplitLapLines($text));
     }
 
     #[Test]

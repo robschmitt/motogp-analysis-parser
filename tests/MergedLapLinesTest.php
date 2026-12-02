@@ -5,13 +5,14 @@ namespace RobSchmitt\MotoGpAnalysis\Tests;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use RobSchmitt\MotoGpAnalysis\AnalysisParser;
-use RobSchmitt\MotoGpAnalysis\PdfTextExtractor;
 
 /**
  * Split lap lines, rejoined by PdfTextExtractor, then read by AnalysisParser.
  */
 class MergedLapLinesTest extends TestCase
 {
+    use FixesSplitLapLines;
+
     private function parseLaps(string $lap_lines): array
     {
         $text = <<<TEXT
@@ -23,7 +24,7 @@ New Tyre                          New Tyre
 
 TEXT;
 
-        $fixed = (new PdfTextExtractor())->fixSplitLapLines($text . $lap_lines);
+        $fixed = self::fixSplitLapLines($text . $lap_lines);
         $result = (new AnalysisParser())->parse($fixed);
 
         return $result[0]['runs'][0]['laps'];

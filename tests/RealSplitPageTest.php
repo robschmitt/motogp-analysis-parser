@@ -5,7 +5,6 @@ namespace RobSchmitt\MotoGpAnalysis\Tests;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use RobSchmitt\MotoGpAnalysis\AnalysisParser;
-use RobSchmitt\MotoGpAnalysis\PdfTextExtractor;
 
 /**
  * The 2021 Austrian GP race, as pdftotext 24.02 prints it. Seven of Alex Rins's
@@ -14,6 +13,8 @@ use RobSchmitt\MotoGpAnalysis\PdfTextExtractor;
  */
 class RealSplitPageTest extends TestCase
 {
+    use FixesSplitLapLines;
+
     private array $riders;
 
     protected function setUp(): void
@@ -21,7 +22,7 @@ class RealSplitPageTest extends TestCase
         parent::setUp();
 
         $raw = file_get_contents(__DIR__ . '/fixtures/split/AUT21_RAC_pdftotext.txt');
-        $text = (new PdfTextExtractor())->fixSplitLapLines($raw);
+        $text = self::fixSplitLapLines($raw);
 
         $this->riders = [];
         foreach ((new AnalysisParser())->parse($text) as $rider) {

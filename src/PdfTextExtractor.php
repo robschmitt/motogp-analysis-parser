@@ -59,7 +59,7 @@ class PdfTextExtractor
      * inside that gap belongs to something else and isn't merged. Lines where
      * the time is followed by rider details (a rider header) are left alone.
      */
-    public function fixSplitLapLines(string $text): string
+    private function fixSplitLapLines(string $text): string
     {
         $lines = explode("\n", $text);
         $fixed_lines = [];

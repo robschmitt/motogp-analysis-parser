@@ -1,9 +1,9 @@
 {
     "name": "robschmitt/motogp-analysis-parser",
-    "description": "Parses the lap-by-lap Analysis PDFs published for MotoGP, Moto2, Moto3 and MotoE sessions into structured data.",
+    "description": "Parses the lap-by-lap Analysis PDFs published for MotoGP sessions into structured data.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["motogp", "moto2", "moto3", "motoe", "timing", "pdf", "parser", "lap times"],
+    "keywords": ["motogp", "timing", "pdf", "parser", "lap times"],
     "authors": [
         {
             "name": "Rob Schmitt"

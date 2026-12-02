@@ -1,10 +1,10 @@
 # MotoGP Analysis PDF parser
 
-A PHP library that turns the Analysis PDF published after each MotoGP, Moto2, Moto3 and MotoE session into structured data: every rider, every run with its tyres, and every lap with its four sector times and top speed.
+A PHP library that turns the Analysis PDF published after each MotoGP session into structured data: every rider, every run with its tyres, and every lap with its four sector times and top speed.
 
-I wrote it for [MotoTiming.live](https://mototiming.live), where it parsed 1,098 sessions from 2020 to 2026. The site is closing, but MotoGP still publishes these PDFs, so the parser is still useful.
+It was written for [MotoTiming.live](https://mototiming.live), where it parsed 1,098 sessions from 2020 to 2026.
 
-It isn’t affiliated with MotoGP or Dorna.
+It isn’t affiliated with MotoGP or MSEG.
 
 ## Requirements
 
@@ -30,13 +30,7 @@ $text = (new PdfTextExtractor())->extract('/tmp/analysis.pdf');
 $riders = (new AnalysisParser())->parse($text);
 ```
 
-`PdfTextExtractor` runs `pdftotext -layout -r 96` and rejoins lap lines that `pdftotext` splits in two. If `pdftotext` isn’t on your `PATH`, pass its location: `new PdfTextExtractor('/opt/homebrew/bin/pdftotext')`.
-
-If you already have the text from `pdftotext` with those same options, run it through `fixSplitLapLines()` before parsing it, as `extract()` does:
-
-```php
-$riders = (new AnalysisParser())->parse((new PdfTextExtractor())->fixSplitLapLines($text));
-```
+If `pdftotext` isn’t on your `PATH`, pass its location: `new PdfTextExtractor('/opt/homebrew/bin/pdftotext')`.
 
 ## What you get back
 
@@ -96,7 +90,7 @@ composer test
 
 The tests include seven real sessions in `tests/fixtures/analysis`: the text of each PDF beside the riders, runs and laps it should produce. They’re there to catch a change that breaks parsing of a real page. The expected files also hold team, manufacturer and country, filled in by MotoTiming; the tests don’t check those.
 
-`tests/fixtures/split` holds the 2021 Austrian GP race as `pdftotext` 24.02 prints it, with lap lines split across two lines. Newer versions of `pdftotext` split fewer lines, so this page is the real-world check on `fixSplitLapLines()`.
+`tests/fixtures/split` holds the 2021 Austrian GP race as `pdftotext` 24.02 prints it, with some lap lines split across two lines, to check the extractor puts them back together.
 
 ## Licence
 
